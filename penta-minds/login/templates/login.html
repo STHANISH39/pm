@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='login.css') }}"
+    />
+  </head>
+
+  <body>
+    
+    
+    <div class="container">
+      <!-- LEFT CONTENT -->
+      
+      <div class="left-section">
+        <nav class="box">
+        <div class="logo">
+<div class="logo-icon">
+    <img src="/static/logo.png" alt="Logo">
+</div>
+          <div>
+            <h2>Penta<span>Minds</span></h2>
+            <p>Connect · With · Community</p>
+          </div>
+        </div>
+
+        <div class="content">
+          <h1>
+            Penta Minds<br />
+            Student<br />
+            Community<br />
+            <span>Starts Here</span>
+          </h1>
+
+          <p class="description">
+            Connect with peers, share ideas, access resources and be a part of
+            our organization.
+          </p>
+
+          <div class="features">
+            <div class="feature">
+              <div class="feature-icon">👥</div>
+              <div>
+                <h4>Meet New People</h4>
+                <p>Build your network</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature-icon">☏</div>
+              <div>
+                <h4>Discuss & Share</h4>
+                <p>Ask, help, learn</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature-icon">▣</div>
+              <div>
+                <h4>Access Resources</h4>
+                <p>Notes, events, opportunities</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="feature-icon">☆</div>
+              <div>
+                <h4>Be a Part of Community</h4>
+                <p>Together for a better tomorrow</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        </nav>
+        <div class="tagline">
+          Together<br />We Grow
+        </span>
+        </div>
+
+        
+      </div>
+
+      <!-- RIGHT LOGIN SECTION -->
+
+      <div class="right-section" id="con">
+        <div class="login-card">
+          <div class="app-logo">👥</div>
+<!-- TITLE -->
+          <h1>Login to your account</h1>
+
+          <p class="subtitle">Create your student community account</p>
+
+         
+         
+            {% with messages = get_flashed_messages() %} {% if messages %} {%
+            for message in messages %}
+            <p class="message">{{ message }}</p>
+            {% endfor %} {% endif %} {% endwith %}
+
+           
+      <form method="POST" action="{{ url_for('login') }}">
+        <label for="email">Email</label>
+      <input
+            type="text"
+            name="identifier"
+            placeholder="Email"
+            required
+        >
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="password"
+          required
+        />
+
+        <button type="submit">Login</button>
+      </form>
+
+            <div class="divider">
+              <span></span>
+              or
+              <span></span>
+            </div>
+
+            <!-- SOCIAL LOGIN ICONS -->
+
+            <div class="social-login">
+              <div class="social google">G</div>
+
+              <div class="social apple">●</div>
+
+              <div class="social microsoft">
+                <div class="windows"><i></i><i></i> <i></i><i></i></div>
+              </div>
+            </div>
+
+           
+      <p class="footer">
+        Don't have an account?
+        <a href="{{ url_for('register') }}">Register</a>
+      </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+    <div class="container">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Login to your account</p>
+
+      {% with messages = get_flashed_messages() %} {% if messages %} {% for
+      message in messages %}
+      <p class="message">{{ message }}</p>
+      {% endfor %} {% endif %} {% endwith %}
+
+      <form method="POST" action="{{ url_for('login') }}">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter email"
+          required
+          maxlength="255"
+        />
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter password"
+          required
+        />
+
+        <button type="submit">Login</button>
+      </form>
+
+      <p class="footer">
+        Don't have an account?
+        <a href="{{ url_for('register') }}">Register</a>
+      </p>
+    </div> -->
+
+
+
+
+
+
+  </body>
+</html>
